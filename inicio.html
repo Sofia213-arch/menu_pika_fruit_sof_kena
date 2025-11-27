@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PikaFruit - Menú</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background: #fff4e6;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Encabezado */
+    header {
+        background: linear-gradient(135deg, #ff9100, #ff1744);
+        padding: 20px;
+        text-align: center;
+        color: white;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+        position: relative;
+    }
+
+    /* Icono de información */
+    .info-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 28px;
+        height: 28px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .info-btn:hover {
+        transform: scale(1.1);
+    }
+
+    header img.logo {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+
+    header h1 {
+        font-size: 28px;
+        margin: 5px 0;
+        font-weight: 700;
+    }
+
+    /* Tabs */
+    .tabs {
+        display: flex;
+        justify-content: space-around;
+        background: white;
+        padding: 10px 0;
+        border-bottom: 2px solid #ccc;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .tab {
+        font-weight: bold;
+        padding: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        color: #555;
+        transition: 0.2s;
+    }
+
+    .tab.active {
+        color: #ff1744;
+        border-bottom: 3px solid #ff1744;
+    }
+
+    /* Secciones */
+    .section {
+        display: none;
+        padding: 20px;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .section.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Productos */
+    .producto-card {
+        background: white;
+        padding: 15px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .producto-card img {
+        width: 100%;
+        border-radius: 10px;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    h3 {
+        margin: 8px 0;
+        color: #d32f2f;
+        font-weight: 700;
+    }
+
+    .lista-precios li {
+        list-style: none;
+        padding: 3px 0;
+        font-size: 15px;
+    }
+
+    /* Toppings en recuadros pequeños */
+    .topping-box {
+        background: white;
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        font-weight: bold;
+        color: #d32f2f;
+        text-align: center;
+        font-size: 18px;
+    }
+
+    /* ABOUT */
+    .about-box {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        line-height: 1.5;
+        font-size: 17px;
+    }
+
+    .about-box strong {
+        color: #ff1744;
+    }
+
+    .icono-info {
+        width: 24px;
+        height: 24px;
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+
+    /* WhatsApp */
+    .whatsapp {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .whatsapp a {
+        background: #25d366;
+        padding: 12px 25px;
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-size: 18px;
+        font-weight: bold;
+        display: inline-block;
+    }
+</style>
+
+</head>
+<body>
+
+<header>
+    <!-- Icono minimalista -->
+    <img src="icono.png" class="info-btn" onclick="mostrarInfo()">
+
+    <!-- Logo principal -->
+    <img src="imgfondo.jpeg.jpeg" class="logo" alt="PikaFruit">
+    <h1>PikaFruit Menú</h1>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+    <div class="tab active" onclick="mostrar(0)">Frutas con Chamoy</div>
+    <div class="tab" onclick="mostrar(1)">Toppings</div>
+    <div class="tab" onclick="mostrar(2)">Próximos</div>
+</div>
+
+<!-- SECCIÓN 1 - Productos -->
+<section class="section active">
+    <div class="producto-card">
+        <img src="Jicama.jpeg">
+        <h3>Jícama</h3>
+        <ul class="lista-precios">
+            <li>Jícama con chamoy — <strong>$20</strong></li>
+            <li>Jícama + gomitas — <strong>$25</strong></li>
+        </ul>
+    </div>
+
+    <div class="producto-card">
+        <img src="fruta.jpg">
+        <h3>Manzanas picantes</h3>
+        <ul class="lista-precios">
+            <li>Manzana con chamoy — <strong>$25</strong></li>
+            <li>Charola especial — <strong>$35</strong></li>
+        </ul>
+    </div>
+</section>
+
+<!-- SECCIÓN 2 - Toppings -->
+<section class="section">
+    <h2>Toppings Extras $5</h2>
+
+    <div class="topping-box">Chamoy</div>
+    <div class="topping-box">Gomitas</div>
+    <div class="topping-box">Miguelito</div>
+    <div class="topping-box">Tajín</div>
+    <div class="topping-box">Cacahuate</div>
+</section>
+
+<!-- SECCIÓN 3 - Próximos productos -->
+<section class="section">
+    <h2>Próximos productos ✨</h2>
+    <div class="producto-card">
+        <img src="mango.jpg">
+        <h3>Smoothies</h3>
+        <p>Próximamente...</p>
+    </div>
+</section>
+
+<!-- SECCIÓN 4 - SOBRE NOSOTROS -->
+<section class="section" id="infoSection">
+    <h2>Sobre Nosotros</h2>
+
+    <div class="about-box">
+        <p>
+            <img src="icono.png" class="icono-info">
+            Somos estudiantes de <strong>Ingeniería en Desarrollo y Gestión de Software</strong>.
+            Decidimos combinar nuestras habilidades tecnológicas con nuestra pasión por los sabores
+            para crear <strong>PikaFruit</strong>.
+        </p>
+    </div>
+</section>
+
+<!-- WhatsApp -->
+<div class="whatsapp">
+    <a href="https://wa.me/529902742307?text=Hola!%20Quiero%20pedir%20una%20charolita%20de%20PikaFruit%20" target="_blank">
+        Pedir por WhatsApp
+    </a>
+</div>
+
+<script>
+    function mostrar(i) {
+        const tabs = document.querySelectorAll('.tab');
+        const sections = document.querySelectorAll('.section');
+
+        tabs.forEach(t => t.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+
+        tabs[i].classList.add('active');
+        sections[i].classList.add('active');
+    }
+
+    function mostrarInfo() {
+        const tabs = document.querySelectorAll('.tab');
+        const sections = document.querySelectorAll('.section');
+
+        tabs.forEach(t => t.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+
+        document.getElementById("infoSection").classList.add("active");
+    }
+</script>
+
+</body>
+</html>

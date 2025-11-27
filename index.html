@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PikaFruit - Bienvenida</title>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ff9100, #ff1744);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        padding: 25px;
+        width: 90%;
+        max-width: 450px;
+        animation: fade 1.2s ease-out;
+    }
+
+    @keyframes fade {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0px 0px 30px rgba(255,255,255,0.5);
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    h1 {
+        font-family: 'Luckiest Guy', cursive;
+        font-size: 45px;
+        margin: 10px 0;
+        color: #fff200;
+        text-shadow: 4px 4px 6px #b71c1c;
+    }
+
+    p {
+        font-size: 17px;
+        margin-bottom: 25px;
+        color: #fffce7;
+        line-height: 1.5;
+    }
+
+    button {
+        background: #b71c1c;
+        padding: 15px 45px;
+        font-size: 18px;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        background: #ff1744;
+    }
+
+    footer {
+        position: absolute;
+        bottom: 15px;
+        width: 100%;
+        font-size: 14px;
+        text-align: center;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <img src="imgfondo.jpeg.jpeg" class="logo" alt="PikaFruit logo">
+
+    <h1>PikaFruit</h1>
+
+    <button onclick="window.location.href='inicio.html'">Entrar al Menú</button>
+</div>
+</html>
